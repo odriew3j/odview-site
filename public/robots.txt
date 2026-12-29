@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://odview.ir/sitemap.xml
