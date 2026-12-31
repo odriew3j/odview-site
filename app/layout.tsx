@@ -39,8 +39,10 @@ export const metadata: Metadata = {
 
 // Runs before paint: applies saved language + theme to avoid flashes.
 const initScript = `(function(){try{
-var l=localStorage.getItem('odview-lang');
+var seg=location.pathname.split('/').filter(Boolean)[0];
+var l=(seg==='fa'||seg==='en')?seg:localStorage.getItem('odview-lang');
 if(l!=='fa'&&l!=='en')l='fa';
+if(seg==='fa'||seg==='en')localStorage.setItem('odview-lang',l);
 document.documentElement.lang=l;
 document.documentElement.dir=l==='fa'?'rtl':'ltr';
 var th=localStorage.getItem('odview-theme');

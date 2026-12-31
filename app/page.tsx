@@ -12,7 +12,7 @@ import { formatDate, posts, works } from "@/lib/content";
 import { t, useLang } from "@/lib/i18n";
 
 export default function Home() {
-  const { s, lang } = useLang();
+  const { s, lang, href } = useLang();
   const featuredWorks = works.filter((w) => w.featured);
 
   return (
@@ -33,10 +33,10 @@ export default function Home() {
               {s(t.home.heroBody)}
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/meet-p" className={btnPrimary}>
+              <Link href={href("/meet-p")} className={btnPrimary}>
                 {s(t.home.heroPrimary)}
               </Link>
-              <Link href="/works" className={btnGhost}>
+              <Link href={href("/works")} className={btnGhost}>
                 {s(t.home.heroSecondary)}
               </Link>
             </div>
@@ -94,7 +94,7 @@ export default function Home() {
                 {s(t.home.featuredCta)}
               </a>
               <Link
-                href="/meet-p"
+                href={href("/meet-p")}
                 className="inline-flex items-center justify-center rounded-full border border-white/25 px-6 py-3.5 font-bold text-white transition hover:border-brand-400 hover:text-brand-400"
               >
                 {s(t.home.featuredMore)}
@@ -127,7 +127,7 @@ export default function Home() {
             {s(t.home.worksTitle)}
           </h2>
           <Link
-            href="/works"
+            href={href("/works")}
             className="font-bold text-brand-600 hover:underline dark:text-brand-400"
           >
             {s(t.home.worksMore)} ←
@@ -167,7 +167,7 @@ export default function Home() {
             {s(t.home.blogTitle)}
           </h2>
           <Link
-            href="/blog"
+            href={href("/blog")}
             className="font-bold text-brand-600 hover:underline dark:text-brand-400"
           >
             {s(t.home.blogMore)} ←
@@ -180,7 +180,7 @@ export default function Home() {
                 {formatDate(p.date, lang)}
               </time>
               <h3 className="mt-2 text-lg font-bold leading-7 text-navy-900 dark:text-white">
-                <Link href={`/blog/${p.slug}`} className="hover:text-brand-600 dark:hover:text-brand-400">
+                <Link href={href(`/blog/${p.slug}`)} className="hover:text-brand-600 dark:hover:text-brand-400">
                   {s(p.title)}
                 </Link>
               </h3>
@@ -188,7 +188,7 @@ export default function Home() {
                 {s(p.excerpt)}
               </p>
               <Link
-                href={`/blog/${p.slug}`}
+                href={href(`/blog/${p.slug}`)}
                 className="mt-4 font-bold text-brand-600 hover:underline dark:text-brand-400"
               >
                 {s(t.home.readMore)}

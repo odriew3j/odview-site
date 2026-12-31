@@ -5,7 +5,7 @@ import { Eyebrow, Section, btnPrimary, card } from "@/components/chrome";
 import { t, useLang } from "@/lib/i18n";
 
 export default function MeetP() {
-  const { s, lang } = useLang();
+  const { s, lang, href } = useLang();
 
   return (
     <>
@@ -71,7 +71,7 @@ export default function MeetP() {
               ))}
             </ol>
             <p className="mt-7 leading-7 text-slate-600 dark:text-slate-300">
-              <Link href="/privacy" className="font-bold text-brand-600 hover:underline dark:text-brand-400">
+              <Link href={href("/privacy")} className="font-bold text-brand-600 hover:underline dark:text-brand-400">
                 {s(t.meetp.privacyNote)}
               </Link>
             </p>

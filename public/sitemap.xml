@@ -10,4 +10,24 @@
   <url><loc>https://odview.ir/about/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://odview.ir/privacy/</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://odview.ir/terms/</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://odview.ir/fa/</loc></url>
+  <url><loc>https://odview.ir/fa/meet-p/</loc></url>
+  <url><loc>https://odview.ir/fa/works/</loc></url>
+  <url><loc>https://odview.ir/fa/blog/</loc></url>
+  <url><loc>https://odview.ir/fa/blog/introducing-odview/</loc></url>
+  <url><loc>https://odview.ir/fa/blog/building-meet-p/</loc></url>
+  <url><loc>https://odview.ir/fa/blog/publishing-on-iranian-stores/</loc></url>
+  <url><loc>https://odview.ir/fa/about/</loc></url>
+  <url><loc>https://odview.ir/fa/privacy/</loc></url>
+  <url><loc>https://odview.ir/fa/terms/</loc></url>
+  <url><loc>https://odview.ir/en/</loc></url>
+  <url><loc>https://odview.ir/en/meet-p/</loc></url>
+  <url><loc>https://odview.ir/en/works/</loc></url>
+  <url><loc>https://odview.ir/en/blog/</loc></url>
+  <url><loc>https://odview.ir/en/blog/introducing-odview/</loc></url>
+  <url><loc>https://odview.ir/en/blog/building-meet-p/</loc></url>
+  <url><loc>https://odview.ir/en/blog/publishing-on-iranian-stores/</loc></url>
+  <url><loc>https://odview.ir/en/about/</loc></url>
+  <url><loc>https://odview.ir/en/privacy/</loc></url>
+  <url><loc>https://odview.ir/en/terms/</loc></url>
 </urlset>

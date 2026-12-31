@@ -6,7 +6,7 @@ import { works } from "@/lib/content";
 import { t, useLang } from "@/lib/i18n";
 
 export default function Works() {
-  const { s } = useLang();
+  const { s, href } = useLang();
 
   return (
     <Section>
@@ -39,7 +39,7 @@ export default function Works() {
             {w.href &&
               (w.href.startsWith("http") ? (
                 <a
-                  href={w.href}
+                  href={href(w.href)}
                   target="_blank"
                   rel="noreferrer"
                   className="mt-5 font-bold text-brand-600 hover:underline dark:text-brand-400"
@@ -48,7 +48,7 @@ export default function Works() {
                 </a>
               ) : (
                 <Link
-                  href={w.href}
+                  href={href(w.href)}
                   className="mt-5 font-bold text-brand-600 hover:underline dark:text-brand-400"
                 >
                   {s(t.works.visit)} ←

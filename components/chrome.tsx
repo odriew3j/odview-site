@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { t, useLang } from "@/lib/i18n";
+import { langFromPath, pathInLang, t, useLang } from "@/lib/i18n";
 
 const NAV = [
   { href: "/meet-p", label: t.nav.meetp },
@@ -13,8 +13,9 @@ const NAV = [
 ];
 
 function Logo() {
+  const { href } = useLang();
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="ODView — home">
+    <Link href={href("/")} className="flex items-center gap-2.5" aria-label="ODView — home">
       {/* Icon works in both themes; wordmark text avoids the white-bg clash in dark mode */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -72,10 +73,17 @@ function ThemeToggle() {
 
 function LangToggle() {
   const { lang, setLang, s } = useLang();
+  const pathname = usePathname() ?? "/";
+  const router = useRouter();
+  const toggle = () => {
+    const next = lang === "fa" ? "en" : "fa";
+    setLang(next);
+    router.push(pathInLang(pathname, next));
+  };
   return (
     <button
       type="button"
-      onClick={() => setLang(lang === "fa" ? "en" : "fa")}
+      onClick={toggle}
       aria-label={s(t.nav.toggleLang)}
       className="flex h-10 items-center rounded-full border border-slate-200 px-3.5 text-sm font-bold text-navy-900 transition hover:border-brand-500 hover:text-brand-600 dark:border-white/15 dark:text-white dark:hover:text-brand-400"
     >
@@ -85,15 +93,18 @@ function LangToggle() {
 }
 
 export function Header() {
-  const { s } = useLang();
+  const { s, href } = useLang();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   useEffect(() => setOpen(false), [pathname]);
 
+  const barePath = langFromPath(pathname ?? "")
+    ? (pathname ?? "").replace(/^\/(fa|en)/, "") || "/"
+    : pathname;
   const linkCls = (href: string) =>
     `rounded-full px-3.5 py-2 text-[15px] font-medium transition ${
-      pathname?.startsWith(href)
+      barePath?.startsWith(href)
         ? "text-brand-600 dark:text-brand-400"
         : "text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white"
     }`;
@@ -104,7 +115,7 @@ export function Header() {
         <Logo />
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className={linkCls(item.href)}>
+            <Link key={item.href} href={href(item.href)} className={linkCls(item.href)}>
               {s(item.label)}
             </Link>
           ))}
@@ -138,7 +149,7 @@ export function Header() {
         >
           <div className="flex flex-col">
             {NAV.map((item) => (
-              <Link key={item.href} href={item.href} className={linkCls(item.href)}>
+              <Link key={item.href} href={href(item.href)} className={linkCls(item.href)}>
                 {s(item.label)}
               </Link>
             ))}
@@ -156,7 +167,7 @@ export function Header() {
 }
 
 export function Footer() {
-  const { s } = useLang();
+  const { s, href } = useLang();
   const col = "flex flex-col gap-2.5 text-[15px]";
   const head = "mb-1 text-sm font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500";
   const link = "text-slate-600 transition hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400";
@@ -175,22 +186,22 @@ export function Footer() {
         </div>
         <div className={col}>
           <span className={head}>{s(t.footer.product)}</span>
-          <Link href="/meet-p" className={link}>{s(t.nav.meetp)}</Link>
+          <Link href={href("/meet-p")} className={link}>{s(t.nav.meetp)}</Link>
           <a href="https://meet.odview.ir" className={link}>{s(t.nav.startMeeting)}</a>
-          <Link href="/works" className={link}>{s(t.nav.works)}</Link>
+          <Link href={href("/works")} className={link}>{s(t.nav.works)}</Link>
         </div>
         <div className={col}>
           <span className={head}>{s(t.footer.studio)}</span>
-          <Link href="/about" className={link}>{s(t.nav.about)}</Link>
-          <Link href="/blog" className={link}>{s(t.nav.blog)}</Link>
+          <Link href={href("/about")} className={link}>{s(t.nav.about)}</Link>
+          <Link href={href("/blog")} className={link}>{s(t.nav.blog)}</Link>
           <a href="https://github.com/odriew3j" target="_blank" rel="noreferrer" className={link}>
             GitHub
           </a>
         </div>
         <div className={col}>
           <span className={head}>{s(t.footer.legal)}</span>
-          <Link href="/privacy" className={link}>{s(t.footer.privacy)}</Link>
-          <Link href="/terms" className={link}>{s(t.footer.terms)}</Link>
+          <Link href={href("/privacy")} className={link}>{s(t.footer.privacy)}</Link>
+          <Link href={href("/terms")} className={link}>{s(t.footer.terms)}</Link>
           <a href="mailto:support@odview.ir" className={link}>{s(t.footer.support)}</a>
         </div>
       </div>

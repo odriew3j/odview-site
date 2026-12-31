@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import {
   createContext,
   useCallback,
@@ -275,22 +276,74 @@ type Ctx = {
   setLang: (l: Lang) => void;
   /** Pick the string for the current language. */
   s: (v: Localized) => string;
+  /** Prefix an internal path with the current language (/fa/... or /en/...). */
+  href: (path: string) => string;
 };
+
+/** Language named by a URL path, e.g. /en/works -> "en"; null when unprefixed. */
+export function langFromPath(pathname: string): Lang | null {
+  const seg = pathname.split("/").filter(Boolean)[0];
+  return seg === "fa" || seg === "en" ? seg : null;
+}
+
+/** The same page in another language: /fa/works <-> /en/works, / -> /en */
+export function pathInLang(pathname: string, lang: Lang): string {
+  const rest = langFromPath(pathname)
+    ? pathname.replace(/^\/(fa|en)(?=\/|$)/, "")
+    : pathname === "/"
+      ? ""
+      : pathname;
+  return `/${lang}${rest === "/" ? "" : rest}`;
+}
+
+export function localizedHref(path: string, lang: Lang): string {
+  if (!path.startsWith("/") || path.startsWith("//")) return path;
+  if (langFromPath(path)) return path;
+  return path === "/" ? `/${lang}` : `/${lang}${path}`;
+}
 
 const LangContext = createContext<Ctx>({
   lang: "fa",
   setLang: () => {},
   s: (v) => v.fa,
+  href: (path) => localizedHref(path, "fa"),
 });
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("fa");
+  const pathname = usePathname() ?? "/";
+  const [lang, setLangState] = useState<Lang>(
+    () => langFromPath(pathname) ?? "fa",
+  );
+
+  // Client-side navigation into /en/... or /fa/... switches the language too.
+  useEffect(() => {
+    const fromPath = langFromPath(pathname);
+    if (fromPath && fromPath !== lang) {
+      setLangState(fromPath);
+      document.documentElement.lang = fromPath;
+      document.documentElement.dir = fromPath === "fa" ? "rtl" : "ltr";
+      try {
+        localStorage.setItem("odview-lang", fromPath);
+      } catch {}
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
 
   useEffect(() => {
-    // The inline script in layout.tsx has already set lang/dir from
-    // localStorage before paint; sync React state with it.
+    // The URL wins: /en/... is English and /fa/... is Persian, and visiting
+    // one saves it as the preferred language. Unprefixed pages fall back to
+    // the language the inline script in layout.tsx applied before paint.
+    const fromPath = langFromPath(window.location.pathname);
     const saved = document.documentElement.lang;
-    if (saved === "en" || saved === "fa") setLangState(saved);
+    const next = fromPath ?? (saved === "en" || saved === "fa" ? saved : "fa");
+    setLangState(next);
+    document.documentElement.lang = next;
+    document.documentElement.dir = next === "fa" ? "rtl" : "ltr";
+    if (fromPath) {
+      try {
+        localStorage.setItem("odview-lang", fromPath);
+      } catch {}
+    }
   }, []);
 
   const setLang = useCallback((l: Lang) => {
@@ -303,9 +356,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const s = useCallback((v: Localized) => v[lang], [lang]);
+  const href = useCallback((path: string) => localizedHref(path, lang), [lang]);
 
   return (
-    <LangContext.Provider value={{ lang, setLang, s }}>
+    <LangContext.Provider value={{ lang, setLang, s, href }}>
       {children}
     </LangContext.Provider>
   );

@@ -6,7 +6,7 @@ import { formatDate, posts } from "@/lib/content";
 import { t, useLang } from "@/lib/i18n";
 
 export default function PostView({ slug }: { slug: string }) {
-  const { s, lang } = useLang();
+  const { s, lang, href } = useLang();
   const post = posts.find((p) => p.slug === slug);
   if (!post) return null;
 
@@ -14,7 +14,7 @@ export default function PostView({ slug }: { slug: string }) {
     <Section>
       <article className="rise mx-auto max-w-3xl">
         <Link
-          href="/blog"
+          href={href("/blog")}
           className="font-bold text-brand-600 hover:underline dark:text-brand-400"
         >
           → {s(t.blog.back)}

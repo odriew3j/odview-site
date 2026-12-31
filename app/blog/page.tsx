@@ -6,7 +6,7 @@ import { formatDate, posts } from "@/lib/content";
 import { t, useLang } from "@/lib/i18n";
 
 export default function Blog() {
-  const { s, lang } = useLang();
+  const { s, lang, href } = useLang();
 
   return (
     <Section>
@@ -19,7 +19,7 @@ export default function Blog() {
             </time>
             <h2 className="mt-2 text-xl font-bold leading-8 text-navy-900 dark:text-white">
               <Link
-                href={`/blog/${p.slug}`}
+                href={href(`/blog/${p.slug}`)}
                 className="hover:text-brand-600 dark:hover:text-brand-400"
               >
                 {s(p.title)}
@@ -29,7 +29,7 @@ export default function Blog() {
               {s(p.excerpt)}
             </p>
             <Link
-              href={`/blog/${p.slug}`}
+              href={href(`/blog/${p.slug}`)}
               className="mt-4 font-bold text-brand-600 hover:underline dark:text-brand-400"
             >
               {s(t.blog.readMore)}
