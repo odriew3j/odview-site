@@ -93,6 +93,13 @@ export default function Home() {
               <a href="https://meet.odview.ir" className={btnPrimary}>
                 {s(t.home.featuredCta)}
               </a>
+              <a
+                href="/meet-p.apk"
+                download
+                className="inline-flex items-center justify-center rounded-full border border-white/25 px-6 py-3.5 font-bold text-white transition hover:border-brand-400 hover:text-brand-400"
+              >
+                {s(t.meetp.androidDownload)} · {s(t.meetp.androidVersion)}
+              </a>
               <Link
                 href={href("/meet-p")}
                 className="inline-flex items-center justify-center rounded-full border border-white/25 px-6 py-3.5 font-bold text-white transition hover:border-brand-400 hover:text-brand-400"

@@ -162,12 +162,12 @@ export const posts: Post[] = [
       fa: [
         "برای کاربر ایرانی، کافه‌بازار و مایکت راه اصلی نصب اپ هستند. اگر محصولی برای این کاربر می‌سازیم، باید همان‌جا منتشرش کنیم؛ با توضیح فارسی، اسکرین‌شات واقعی و پشتیبانی‌ای که جواب بدهد.",
         "مسیر انتشار فقط آپلود APK نیست: امضای درست نسخه انتشار، آیکون و گرافیک استور، صفحه حریم خصوصی آنلاین و ایمیل پشتیبانی سالم، همه بخشی از کارند. ما این چک‌لیست را برای میت‌پی قدم‌به‌قدم انجام می‌دهیم و تجربه‌اش را همین‌جا می‌نویسیم.",
-        "به‌زودی لینک دانلود میت‌پی در صفحه محصول قرار می‌گیرد. تا آن موقع، نسخه وب در meet.odview.ir آماده استفاده است.",
+        "لینک دانلود مستقیم اپ اندروید میت‌پی (نسخه ۱٫۰٫۰) در صفحه محصول قرار گرفته و نسخه وب هم در meet.odview.ir آماده استفاده است.",
       ],
       en: [
         "For Iranian users, Cafe Bazaar and Myket are the main way to install apps. If we build for those users, that is where we should publish — with Persian descriptions, real screenshots, and support that actually answers.",
         "Publishing is more than uploading an APK: proper release signing, store icon and graphics, an online privacy page, and a working support email are all part of the job. We are walking that checklist for Meet-P step by step and writing down what we learn here.",
-        "Download links for Meet-P will appear on the product page soon. Until then, the web version at meet.odview.ir is ready to use.",
+        "The direct download for the Meet-P Android app (version 1.0.0) is now on the product page, and the web version at meet.odview.ir is ready to use.",
       ],
     },
   },

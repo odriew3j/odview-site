@@ -94,6 +94,16 @@ export default function MeetP() {
                   {s(t.meetp.availableNow)}
                 </span>
               </a>
+              <a
+                href="/meet-p.apk"
+                download
+                className="flex items-center justify-between rounded-2xl border-2 border-brand-600 px-5 py-4 font-bold text-brand-700 transition hover:bg-brand-600 hover:text-white dark:border-brand-400 dark:text-brand-400 dark:hover:bg-brand-400 dark:hover:text-navy-900"
+              >
+                <span>{s(t.meetp.androidDownload)}</span>
+                <span className="rounded-full bg-brand-600/10 px-3 py-1 text-sm dark:bg-brand-400/15">
+                  {s(t.meetp.androidVersion)}
+                </span>
+              </a>
               {[t.meetp.bazaar, t.meetp.myket].map((store) => (
                 <div
                   key={store.en}

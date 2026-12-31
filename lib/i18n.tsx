@@ -162,9 +162,14 @@ export const t = {
     ],
     downloadTitle: { fa: "دانلود اپ", en: "Download the app" },
     downloadBody: {
-      fa: "نسخه وب همین حالا آماده است. اپ اندروید در مسیر انتشار در کافه‌بازار و مایکت است و به‌زودی اینجا لینک می‌شود.",
-      en: "The web version is ready now. The Android app is on its way to Cafe Bazaar and Myket and will be linked here soon.",
+      fa: "نسخه وب همین حالا آماده است و اپ اندروید را هم می‌توانید مستقیم از همین‌جا دانلود کنید. انتشار در کافه‌بازار و مایکت در مسیر است.",
+      en: "The web version is ready now, and you can download the Android app directly from here. Cafe Bazaar and Myket releases are on the way.",
     },
+    androidDownload: {
+      fa: "دانلود مستقیم اپ اندروید",
+      en: "Download the Android app",
+    },
+    androidVersion: { fa: "نسخه ۱٫۰٫۰ · APK", en: "Version 1.0.0 · APK" },
     webVersion: { fa: "نسخه وب", en: "Web version" },
     availableNow: { fa: "همین حالا در دسترس", en: "Available now" },
     comingSoon: { fa: "به‌زودی", en: "Coming soon" },
